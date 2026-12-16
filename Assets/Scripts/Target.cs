@@ -6,17 +6,22 @@ using Random = UnityEngine.Random;
 
 public class Target : MonoBehaviour
 {
-	public float minHeight = 12;
-	public float maxHeight = 18;
-	public float torqueRange = 10;
-	public float xRange = 4;
-	public float spawnPositionY = -6;
+	public int pointValue;
+	
+	private float minHeight = 12;
+	private float maxHeight = 18;
+	private float torqueRange = 10;
+	private float xRange = 4;
+	private float spawnPositionY = -6;
 	private Rigidbody targetRigidbody;
+	private GameManager gameManager;
+	
 	
     // Start is called before the first frame update
     void Start()
     {
        targetRigidbody = GetComponent<Rigidbody>();
+       gameManager = FindObjectOfType<GameManager>();
        
        targetRigidbody.AddForce(RandomForce(),ForceMode.Impulse);
        targetRigidbody.AddTorque(RandomTorque(),RandomTorque(),RandomTorque(),ForceMode.Impulse);
@@ -35,6 +40,7 @@ public class Target : MonoBehaviour
 			    if (hit.transform == transform)
 			    {
 				    Destroy(gameObject);
+				    gameManager.UpdateScore(pointValue);
 			    }
 		    }
 	    }

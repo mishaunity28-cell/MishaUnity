@@ -6,10 +6,13 @@ public class GameManager : MonoBehaviour
 {
     public float spawnRate = 1;
     public List<Target> targets;
+
+    private int score;
     // Start is called before the first frame update
     void Start()
     {
         StartCoroutine(SpawnTarget());
+        UpdateScore(0);
     }
 
     // Update is called once per frame
@@ -28,5 +31,15 @@ public class GameManager : MonoBehaviour
             Instantiate(targets[randomIndex].gameObject);
         }
         
+    }
+
+    public void UpdateScore(int scoreToAdd)
+    {
+        score += scoreToAdd;
+        if (score < 0)
+        {
+            score = 0;
+        }
+        Debug.Log("Score: " + score);
     }
 }
